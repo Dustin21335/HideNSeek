@@ -1,0 +1,10 @@
+{
+  "name": "HideNSeek",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/Dustin21335/HideNSeek",
+  "description": "A Lethal Company mod that adds a Hide N Seek gamemode.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2100",
+    "AinaVT-LethalConfig-1.4.6"
+  ]
+}
