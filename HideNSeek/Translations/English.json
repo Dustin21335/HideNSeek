@@ -35,5 +35,5 @@
   "CantBuy": "Buying this is disabled!",
   "HostOnly": "Only the host can change settings!",
   "WrongVersion": "Your HideNSeek version is different from the host's!",
-  "ModMissing": "You need the HideNSeek mod (v{0}) to join this lobby!"
+  "ModMissing": "You need the HideNSeek mod (v{0}) by Dustin to join this lobby!"
 }
