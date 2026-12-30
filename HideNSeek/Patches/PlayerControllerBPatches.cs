@@ -73,6 +73,24 @@ namespace HideNSeek.Patches
             if ((role is HiderRole && Plugin.ConfigHiderEnableUnlimitedStamina.Value) || (role is SeekerRole && Plugin.ConfigSeekerEnableUnlimitedStamina.Value)) __instance.sprintMeter = 1f;
         }
 
+        [HarmonyPatch(nameof(PlayerControllerB.ShowNameBillboard)), HarmonyPrefix]
+        private static bool ShowNameBillboardPrefix(PlayerControllerB __instance)
+        {
+            return __instance.GetComponent<Role>() switch
+            {
+                SeekerRole => Plugin.ConfigSeekerEnableNameTag.Value,
+                HiderRole => Plugin.ConfigHiderEnableNameTag.Value,
+                _ => true
+            };
+        }
+
+        [HarmonyPatch(nameof(PlayerControllerB.ShowNameBillboard)), HarmonyPostfix]
+        private static void ShowNameBillboardPostfix(PlayerControllerB __instance)
+        {
+            Role role = __instance.GetComponent<Role>();
+            __instance.usernameBillboardText.text = role != null && Plugin.ConfigEnableNameTagRoles.Value ? $"{role.Tag} {__instance.playerUsername}" : __instance.playerUsername;
+        }
+
         [HarmonyPatch("KillPlayerServerRpc"), HarmonyPrefix]
         private static void KillPlayerServerRpcPrefix(PlayerControllerB __instance, out bool __state)
         {

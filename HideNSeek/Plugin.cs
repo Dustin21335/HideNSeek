@@ -33,6 +33,7 @@ namespace HideNSeek
         internal static ConfigEntry<bool> ConfigEnableSpectators { get; private set; }
         internal static ConfigEntry<string> ConfigSpectatorChatRoleTagColor { get; private set; }
         internal static ConfigEntry<bool> ConfigEnableChatRoleTags { get; private set; }
+        internal static ConfigEntry<bool> ConfigEnableNameTagRoles { get; private set; }
         internal static ConfigEntry<bool> ConfigEnableGlobalChat { get; private set; }
         internal static ConfigEntry<bool> ConfigEnableTeleportPlayersToShipOnAutoLeave { get; private set; }
         internal static ConfigEntry<bool> ConfigEnablePreventAutoLeave { get; private set; }
@@ -61,6 +62,7 @@ namespace HideNSeek
         internal static ConfigEntry<bool> ConfigSeekerEnableSeekersLeftHUD { get; private set; }
         internal static ConfigEntry<bool> ConfigSeekerEnableHidersLeftHUD { get; private set; }
         internal static ConfigEntry<bool> ConfigSeekerEnableNextTauntHUD { get; private set; }
+        internal static ConfigEntry<bool> ConfigSeekerEnableNameTag { get; private set; }
         internal static ConfigEntry<string> ConfigSeekerChatRoleTagColor { get; private set; }
         internal static ConfigEntry<string> ConfigSeekerHUDColor { get; private set; }
         internal static ConfigEntry<bool> ConfigSeekerEnableCanEnterFactory { get; private set; }
@@ -89,6 +91,7 @@ namespace HideNSeek
         internal static ConfigEntry<bool> ConfigHiderEnableSeekersLeftHUD { get; private set; }
         internal static ConfigEntry<bool> ConfigHiderEnableHidersLeftHUD { get; private set; }
         internal static ConfigEntry<bool> ConfigHiderEnableNextTauntHUD { get; private set; }
+        internal static ConfigEntry<bool> ConfigHiderEnableNameTag { get; private set; }
         internal static ConfigEntry<string> ConfigHiderChatRoleTagColor { get; private set; }
         internal static ConfigEntry<string> ConfigHiderHUDColor { get; private set; }
         internal static ConfigEntry<bool> ConfigHiderEnableTaunts { get; private set; }
@@ -132,8 +135,9 @@ namespace HideNSeek
             ConfigLanguage = Config.Bind(MiscSection, "Language", "English", new ConfigDescription("The language you see the mod in.", new AcceptableValueList<string>(TranslationUtils.GetLanguages())));
             ConfigShowRoleSelectionHelpMessage = Config.Bind(MiscSection, "Show Role Selection Help Message", true, "Shows how to pick a role when you join.");
             ConfigEnableSpectators = Config.Bind(MiscSection, "Enable Spectators", true, "Lets players pick the Spectator role.");
-            ConfigSpectatorChatRoleTagColor = Config.Bind(MiscSection, "Spectator Chat Role Tag Color", "#AAAAAA", "The color of the Spectator tag in chat and the Roles menu.");
+            ConfigSpectatorChatRoleTagColor = Config.Bind(MiscSection, "Spectator Chat Role Tag Color", "#AAAAAA", "The color of the Spectator tag in chat, name tags and the Roles menu.");
             ConfigEnableChatRoleTags = Config.Bind(MiscSection, "Enable Chat Role Tags", true, "Shows roles next to names in chat.");
+            ConfigEnableNameTagRoles = Config.Bind(MiscSection, "Enable Name Tag Roles", true, "Shows roles next to the names above players' heads.");
             ConfigEnableGlobalChat = Config.Bind(MiscSection, "Enable Global Chat", true, "Lets players chat from any distance.");
             ConfigEnableTeleportPlayersToShipOnAutoLeave = Config.Bind(MiscSection, "Enable Teleport Players to Ship on Auto Leave", true, "Teleports everyone to the ship when it auto leaves.");
             ConfigEnablePreventAutoLeave = Config.Bind(MiscSection, "Enable Prevent Auto Leave", false, "Stops the ship from auto leaving.");
@@ -161,7 +165,8 @@ namespace HideNSeek
             ConfigSeekerEnableSeekersLeftHUD = Config.Bind(SeekerSection, "Enable Seekers Left HUD", true, "Shows how many Seekers are left instead of your weight.");
             ConfigSeekerEnableHidersLeftHUD = Config.Bind(SeekerSection, "Enable Hiders Left HUD", true, "Shows how many Hiders are left instead of your weight.");
             ConfigSeekerEnableNextTauntHUD = Config.Bind(SeekerSection, "Enable Next Taunt HUD", true, "Shows when the next Hider has to taunt.");
-            ConfigSeekerChatRoleTagColor = Config.Bind(SeekerSection, "Chat Role Tag Color", "#FF0000", "The color of the Seeker tag in chat and the Roles menu.");
+            ConfigSeekerEnableNameTag = Config.Bind(SeekerSection, "Enable Name Tag", true, "Shows Seekers' names above their heads.");
+            ConfigSeekerChatRoleTagColor = Config.Bind(SeekerSection, "Chat Role Tag Color", "#FF0000", "The color of the Seeker tag in chat, name tags and the Roles menu.");
             ConfigSeekerHUDColor = Config.Bind(SeekerSection, "HUD Color", "#FF4040", "The color of Seekers on the HUD.");
             ConfigSeekerEnableCanEnterFactory = Config.Bind(SeekerSection, "Enable Can Enter Factory", true, "Lets Seekers enter the factory.");
             ConfigSeekerEnableCanExitFactory = Config.Bind(SeekerSection, "Enable Can Exit Factory", true, "Lets Seekers leave the factory.");
@@ -188,7 +193,8 @@ namespace HideNSeek
             ConfigHiderEnableSeekersLeftHUD = Config.Bind(HiderSection, "Enable Seekers Left HUD", true, "Shows how many Seekers are left instead of your weight.");
             ConfigHiderEnableHidersLeftHUD = Config.Bind(HiderSection, "Enable Hiders Left HUD", true, "Shows how many Hiders are left instead of your weight.");
             ConfigHiderEnableNextTauntHUD = Config.Bind(HiderSection, "Enable Next Taunt HUD", true, "Shows when you have to taunt next.");
-            ConfigHiderChatRoleTagColor = Config.Bind(HiderSection, "Chat Role Tag Color", "#00FF00", "The color of the Hider tag in chat and the Roles menu.");
+            ConfigHiderEnableNameTag = Config.Bind(HiderSection, "Enable Name Tag", false, "Shows Hiders' names above their heads.");
+            ConfigHiderChatRoleTagColor = Config.Bind(HiderSection, "Chat Role Tag Color", "#00FF00", "The color of the Hider tag in chat, name tags and the Roles menu.");
             ConfigHiderHUDColor = Config.Bind(HiderSection, "HUD Color", "#40FF70", "The color of Hiders on the HUD.");
             ConfigHiderEnableTaunts = Config.Bind(HiderSection, "Enable Taunts", true, "Gives Hiders a noisemaker to taunt with.");
             ConfigHiderEnableForcedTaunts = Config.Bind(HiderSection, "Enable Forced Taunts", true, "Forces Hiders to taunt every so often.");

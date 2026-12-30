@@ -428,3 +428,4 @@ FodyWeavers.xsd
 # Thunderstore packages
 *.zip
 ThunderstorePackage/
+*.dll

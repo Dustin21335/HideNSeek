@@ -100,7 +100,7 @@ namespace HideNSeek.Patches
         [HarmonyPatch(nameof(HUDManager.UpdateWeightCounter)), HarmonyPostfix]
         private static void UpdateWeightCounterPostfix(HUDManager __instance)
         {
-            Role role = GameNetworkManager.Instance.localPlayerController.GetComponent<Role>();
+            Role role = GameNetworkManager.Instance.localPlayerController?.GetComponent<Role>();
             if (role == null) return;
             if (role is SpectatorRole)
             {

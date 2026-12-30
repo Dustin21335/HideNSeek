@@ -60,7 +60,7 @@ namespace HideNSeek.Menus
 
         private void CreateCrewBox()
         {
-            RectTransform crewBox = Instantiate(_quickMenu.playerListSlots[0].slotContainer.transform.parent, transform).GetComponent<RectTransform>();
+            RectTransform crewBox = Instantiate(_quickMenu.playerListPanel.transform.Find("Image"), transform).GetComponent<RectTransform>();
             foreach (Transform child in crewBox)
             {
                 if (child.name != "Header") Destroy(child.gameObject);
