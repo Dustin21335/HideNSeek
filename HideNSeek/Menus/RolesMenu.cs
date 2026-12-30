@@ -131,12 +131,14 @@ namespace HideNSeek.Menus
 
             Role role = player.GetComponent<Role>();
             bool inShip = StartOfRound.Instance.inShipPhase;
+            bool random = Plugin.ConfigEnableRandomRoles.Value;
             bool spectatorsEnabled = Plugin.ConfigEnableSpectators.Value;
+            string title = random ? "RolesAreRandom" : "PickRole";
 
-            _titleText.text = TranslationUtils.Translate(inShip ? "PickRole" : "PickRoleInOrbit");
+            _titleText.text = TranslationUtils.Translate(inShip ? title : "PickRoleInOrbit");
 
-            UpdateButton(_hiderButton, "Hider", role is HiderRole, inShip);
-            UpdateButton(_seekerButton, "Seeker", role is SeekerRole, inShip);
+            UpdateButton(_hiderButton, "Hider", role is HiderRole, inShip && !random);
+            UpdateButton(_seekerButton, "Seeker", role is SeekerRole, inShip && !random);
 
             _spectatorButton.gameObject.SetActive(spectatorsEnabled);
             if (spectatorsEnabled) UpdateButton(_spectatorButton, "Spectator", role is SpectatorRole, inShip);

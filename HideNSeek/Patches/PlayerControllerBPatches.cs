@@ -25,7 +25,7 @@ namespace HideNSeek.Patches
         {
             yield return new WaitForSeconds(4f);
             yield return new WaitUntil(() => !player.quickMenuManager.isMenuOpen);
-            if (Plugin.ConfigShowRoleSelectionHelpMessage.Value && player.GetComponent<Role>() == null) HUDManager.Instance.DisplayTip("HideNSeek", TranslationUtils.Translate("RoleSelectionHelp"));
+            if (Plugin.ConfigShowRoleSelectionHelpMessage.Value && player.GetComponent<Role>() == null) HUDManager.Instance.DisplayTip("HideNSeek", TranslationUtils.Translate(Plugin.ConfigEnableRandomRoles.Value ? "RolesAreRandom" : "RoleSelectionHelp"));
         }
 
         [HarmonyPatch("BeginGrabObject"), HarmonyPrefix]
@@ -53,7 +53,7 @@ namespace HideNSeek.Patches
             Role role = __instance.GetComponent<Role>();
             if (role != null && role.CanGrab(networkObject.GetComponentInChildren<GrabbableObject>())) return;
             grabbedObject = default;
-            if (role == null) HUDNetworking.DisplayTip("PickRoleToGrab", __instance);
+            if (role == null) HUDNetworking.DisplayTip(Plugin.ConfigEnableRandomRoles.Value ? "RolesAreRandom" : "PickRoleToGrab", __instance);
         }
 
         [HarmonyPatch("DiscardHeldObject"), HarmonyPrefix]

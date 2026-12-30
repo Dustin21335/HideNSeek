@@ -30,6 +30,8 @@ namespace HideNSeek
         // Misc
         internal static ConfigEntry<string> ConfigLanguage { get; private set; }
         internal static ConfigEntry<bool> ConfigShowRoleSelectionHelpMessage { get; private set; }
+        internal static ConfigEntry<bool> ConfigEnableRandomRoles { get; private set; }
+        internal static ConfigEntry<int> ConfigPlayersPerSeeker { get; private set; }
         internal static ConfigEntry<bool> ConfigEnableSpectators { get; private set; }
         internal static ConfigEntry<string> ConfigSpectatorChatRoleTagColor { get; private set; }
         internal static ConfigEntry<bool> ConfigEnableChatRoleTags { get; private set; }
@@ -134,6 +136,8 @@ namespace HideNSeek
             // Misc
             ConfigLanguage = Config.Bind(MiscSection, "Language", "English", new ConfigDescription("The language you see the mod in.", new AcceptableValueList<string>(TranslationUtils.GetLanguages())));
             ConfigShowRoleSelectionHelpMessage = Config.Bind(MiscSection, "Show Role Selection Help Message", true, "Shows how to pick a role when you join.");
+            ConfigEnableRandomRoles = Config.Bind(MiscSection, "Enable Random Roles", false, "Picks who's a Seeker or Hider at random when the round starts.");
+            ConfigPlayersPerSeeker = Config.Bind(MiscSection, "Players Per Seeker", 4, new ConfigDescription("Picks 1 Seeker for every this many players when roles are random.", new AcceptableValueRange<int>(2, 32)));
             ConfigEnableSpectators = Config.Bind(MiscSection, "Enable Spectators", true, "Lets players pick the Spectator role.");
             ConfigSpectatorChatRoleTagColor = Config.Bind(MiscSection, "Spectator Chat Role Tag Color", "#AAAAAA", "The color of the Spectator tag in chat, name tags and the Roles menu.");
             ConfigEnableChatRoleTags = Config.Bind(MiscSection, "Enable Chat Role Tags", true, "Shows roles next to names in chat.");

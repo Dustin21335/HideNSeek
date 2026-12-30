@@ -2,8 +2,10 @@
 using HideNSeek.Roles;
 using HideNSeek.Roles.Core;
 using HideNSeek.Utils;
+using System.Linq;
 using Unity.Collections;
 using Unity.Netcode;
+using UnityEngine;
 
 namespace HideNSeek.Networking
 {
@@ -23,6 +25,17 @@ namespace HideNSeek.Networking
             using FastBufferWriter writer = new(sizeof(RoleType), Allocator.Temp);
             writer.WriteValueSafe(roleType);
             NetworkManager.Singleton.CustomMessagingManager.SendNamedMessage(RequestRoleMessage, NetworkManager.ServerClientId, writer);
+        }
+
+        internal static void RandomizeRoles()
+        {
+            PlayerControllerB[] players = [.. RoundUtils.GetRandomPlayers().OrderBy(p => Random.value)];
+            int seekers = Mathf.Clamp(players.Length / Plugin.ConfigPlayersPerSeeker.Value, 1, players.Length - 1);
+            for (int i = 0; i < players.Length; i++)
+            {
+                SyncRole(players[i], RoleType.None);
+                SyncRole(players[i], i < seekers ? RoleType.Seeker : RoleType.Hider);
+            }
         }
 
         internal static void SyncRoles()
@@ -57,6 +70,15 @@ namespace HideNSeek.Networking
                 HUDNetworking.DisplayTip("SpectatorsDisabled", player);
                 return;
             }
+            if (Plugin.ConfigEnableRandomRoles.Value)
+            {
+                if (roleType != RoleType.Spectator)
+                {
+                    HUDNetworking.DisplayTip("RolesAreRandom", player);
+                    return;
+                }
+                if (player.GetComponent<SpectatorRole>() != null) roleType = RoleType.None;
+            }
             SyncRole(player, roleType);
         }
 
@@ -67,7 +89,7 @@ namespace HideNSeek.Networking
             reader.ReadValueSafe(out RoleType roleType);
             PlayerControllerB player = StartOfRound.Instance.allPlayerScripts[playerId];
             Role role = player.GetComponent<Role>();
-            if (role != null && role.RoleType == roleType) return;
+            if ((role == null ? RoleType.None : role.RoleType) == roleType) return;
             switch (roleType)
             {
                 case RoleType.Hider:
@@ -79,6 +101,9 @@ namespace HideNSeek.Networking
                 case RoleType.Spectator:
                     Role.Assign<SpectatorRole>(player.gameObject);
                     break;
+                case RoleType.None:
+                    Object.DestroyImmediate(role);
+                    return;
                 default:
                     return;
             }

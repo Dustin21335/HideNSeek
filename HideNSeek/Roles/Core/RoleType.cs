@@ -4,6 +4,7 @@
     {
         Hider,
         Seeker,
-        Spectator
+        Spectator,
+        None
     }
 }

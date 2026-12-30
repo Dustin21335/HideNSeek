@@ -4,7 +4,7 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <AssemblyName>HideNSeek</AssemblyName>
     <Product>HideNSeek</Product>
-    <Version>1.0.3</Version>
+    <Version>1.0.4</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
@@ -54,6 +54,15 @@
     <EmbeddedResource Include="Translations\*.json" />
   </ItemGroup>
 
+  <Target Name="UpdateManifestVersion" BeforeTargets="Build">
+    <PropertyGroup>
+      <ManifestPath>$(MSBuildProjectDirectory)\manifest.json</ManifestPath>
+      <Manifest>$([System.IO.File]::ReadAllText('$(ManifestPath)').TrimEnd())</Manifest>
+      <NewManifest>$([System.Text.RegularExpressions.Regex]::Replace($(Manifest), '(?&lt;="version_number": ")[^"]*', '$(Version)'))</NewManifest>
+    </PropertyGroup>
+    <WriteLinesToFile Condition="'$(NewManifest)' != '$(Manifest)'" File="$(ManifestPath)" Lines="$([MSBuild]::Escape($(NewManifest)))" Overwrite="true" />
+  </Target>
+
   <Target Name="CreateThunderstorePackage" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
     <PropertyGroup>
       <PackageDir>$(MSBuildProjectDirectory)\ThunderstorePackage</PackageDir>
@@ -67,6 +76,7 @@
     <Copy SourceFiles="$(MSBuildProjectDirectory)\icon.png" DestinationFolder="$(PackageDir)" />
     <Delete Files="$(ZipPath)" />
     <Exec Command="powershell -NoProfile -Command &quot;Compress-Archive -Path '$(PackageDir)\*' -DestinationPath '$(ZipPath)' -Force&quot;" />
+    <RemoveDir Directories="$(PackageDir)" />
     <Message Importance="high" Text="Thunderstore ZIP created -&gt; $(ZipPath)" />
   </Target>
 </Project>

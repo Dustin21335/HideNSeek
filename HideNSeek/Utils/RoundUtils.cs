@@ -18,11 +18,18 @@ namespace HideNSeek.Utils
         internal static string GetStartError()
         {
             PlayerControllerB[] players = StartOfRound.Instance.allPlayerScripts.Where(p => p != null && p.isPlayerControlled).ToArray();
-            if (!Plugin.ConfigEnableSpectators.Value && players.Any(p => p.GetComponent<SpectatorRole>() != null)) return "SpectatorsDisabled";
-            if (players.Any(p => p.GetComponent<Role>() == null) || !players.Any(p => p.GetComponent<SeekerRole>() != null) || !players.Any(p => p.GetComponent<HiderRole>() != null)) return "RolesMissing";
+            bool random = Plugin.ConfigEnableRandomRoles.Value;
+            if (random && GetRandomPlayers().Count() < 2) return "NotEnoughPlayers";
+            if (!random && !Plugin.ConfigEnableSpectators.Value && players.Any(p => p.GetComponent<SpectatorRole>() != null)) return "SpectatorsDisabled";
+            if (!random && (players.Any(p => p.GetComponent<Role>() == null) || !players.Any(p => p.GetComponent<SeekerRole>() != null) || !players.Any(p => p.GetComponent<HiderRole>() != null))) return "RolesMissing";
             if (!Plugin.ConfigSeekerEnableCanEnterFactory.Value && !Plugin.ConfigSeekerEnableTeleportIntoFactory.Value && (Plugin.ConfigHiderEnableCanEnterFactory.Value || Plugin.ConfigHiderEnableTeleportIntoFactory.Value)) return "SeekersCantEnter";
             if (Plugin.ConfigSeekerEnableTeleportIntoFactory.Value && !Plugin.ConfigSeekerEnableCanExitFactory.Value && (Plugin.ConfigHiderEnableCanExitFactory.Value || !Plugin.ConfigHiderEnableTeleportIntoFactory.Value)) return "HidersCanStayOutside";
             return "";
+        }
+
+        internal static IEnumerable<PlayerControllerB> GetRandomPlayers()
+        {
+            return StartOfRound.Instance.allPlayerScripts.Where(p => p != null && p.isPlayerControlled && (!Plugin.ConfigEnableSpectators.Value || p.GetComponent<SpectatorRole>() == null));
         }
 
         internal static bool IsRoundOngoing()

@@ -46,7 +46,11 @@ namespace HideNSeek.Patches
         private static bool StartGamePrefix(StartOfRound __instance)
         {
             string reasonKey = __instance.IsServer && __instance.inShipPhase ? RoundUtils.GetStartError() : "";
-            if (reasonKey == "") return true;
+            if (reasonKey == "")
+            {
+                if (__instance.IsServer && __instance.inShipPhase && Plugin.ConfigEnableRandomRoles.Value) RoleNetworking.RandomizeRoles();
+                return true;
+            }
             HUDNetworking.DisplayTip(reasonKey);
             Object.FindObjectOfType<StartMatchLever>().CancelStartGameClientRpc();
             return false;
