@@ -37,6 +37,7 @@ namespace HideNSeek
         internal static ConfigEntry<bool> ConfigEnableChatRoleTags { get; private set; }
         internal static ConfigEntry<bool> ConfigEnableNameTagRoles { get; private set; }
         internal static ConfigEntry<bool> ConfigEnableGlobalChat { get; private set; }
+        internal static ConfigEntry<bool> ConfigDisableChatDistanceWarning { get; private set; }
         internal static ConfigEntry<bool> ConfigEnableTeleportPlayersToShipOnAutoLeave { get; private set; }
         internal static ConfigEntry<bool> ConfigEnablePreventAutoLeave { get; private set; }
         internal static ConfigEntry<bool> ConfigEnableHidersWinAtMidnight { get; private set; }
@@ -45,6 +46,7 @@ namespace HideNSeek
         internal static ConfigEntry<bool> ConfigDisableEarlyVoteLeave { get; private set; }
         internal static ConfigEntry<bool> ConfigDisableEarlyVoteLeaveText { get; private set; }
         internal static ConfigEntry<bool> ConfigDisableQuota { get; private set; }
+        internal static ConfigEntry<bool> ConfigDisableShotgunMisfire { get; private set; }
 
         // Seeker
         internal static ConfigEntry<bool> ConfigSeekerEnableUnlimitedBattery { get; private set; }
@@ -143,6 +145,7 @@ namespace HideNSeek
             ConfigEnableChatRoleTags = Config.Bind(MiscSection, "Enable Chat Role Tags", true, "Shows roles next to names in chat.");
             ConfigEnableNameTagRoles = Config.Bind(MiscSection, "Enable Name Tag Roles", true, "Shows roles next to the names above players' heads.");
             ConfigEnableGlobalChat = Config.Bind(MiscSection, "Enable Global Chat", true, "Lets players chat from any distance.");
+            ConfigDisableChatDistanceWarning = Config.Bind(MiscSection, "Disable Chat Distance Warning", true, "Hides the warning when you're too far away to chat.");
             ConfigEnableTeleportPlayersToShipOnAutoLeave = Config.Bind(MiscSection, "Enable Teleport Players to Ship on Auto Leave", true, "Teleports everyone to the ship when it auto leaves.");
             ConfigEnablePreventAutoLeave = Config.Bind(MiscSection, "Enable Prevent Auto Leave", false, "Stops the ship from auto leaving.");
             ConfigEnableHidersWinAtMidnight = Config.Bind(MiscSection, "Enable Hiders Win At Midnight", true, "Makes Hiders win at midnight when the ship can't auto leave.");

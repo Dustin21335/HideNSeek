@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using HideNSeek.Roles;
 using HideNSeek.Utils;
 
 namespace HideNSeek.Patches
@@ -11,7 +12,7 @@ namespace HideNSeek.Patches
         {
             string reasonKey = "";
             if (StartOfRound.Instance.inShipPhase) reasonKey = RoundUtils.GetStartError();
-            else if (RoundUtils.IsRoundOngoing()) reasonKey = "CantLeave";
+            else if (RoundUtils.IsRoundOngoing()) reasonKey = TranslationUtils.Translate("CantLeave", TranslationUtils.Translate(RoundUtils.IsRoleAlive<SeekerRole>() ? "Seekers" : "Hiders"));
             if (reasonKey != "") HUDManager.Instance.DisplayTip("HideNSeek", TranslationUtils.Translate(reasonKey));
             return reasonKey == "";
         }

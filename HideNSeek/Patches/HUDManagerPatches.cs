@@ -6,6 +6,8 @@ using HideNSeek.Utils;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using System.Reflection.Emit;
 using UnityEngine;
 // ReSharper disable InconsistentNaming
 
@@ -147,6 +149,27 @@ namespace HideNSeek.Patches
             if (localPlayer.isPlayerDead != sender.isPlayerDead) return;
             localPlayer.holdingWalkieTalkie = true;
             sender.holdingWalkieTalkie = true;
+        }
+
+        [HarmonyPatch(typeof(HUDManager), "SubmitChat_performed"), HarmonyTranspiler]
+        private static IEnumerable<CodeInstruction> SubmitChat_performedTranspiler(IEnumerable<CodeInstruction> instructions)
+        {
+            MethodInfo setTrigger = AccessTools.Method(typeof(Animator), nameof(Animator.SetTrigger), [typeof(string)]);
+            MethodInfo replacement = AccessTools.Method(typeof(HUDManager), nameof(SetTriggerReplaced));
+            foreach (CodeInstruction instruction in instructions)
+            {
+                if (instruction.Calls(setTrigger))
+                {
+                    instruction.opcode = OpCodes.Call;
+                    instruction.operand = replacement;
+                }
+                yield return instruction;
+            }
+        }
+
+        private static void SetTriggerReplaced(Animator animator, string trigger)
+        {
+            if (!Plugin.ConfigEnableGlobalChat.Value || !Plugin.ConfigDisableChatDistanceWarning.Value) animator.SetTrigger(trigger);
         }
     }
 }

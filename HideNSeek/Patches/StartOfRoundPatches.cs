@@ -78,7 +78,13 @@ namespace HideNSeek.Patches
             }
             foreach (GrabbableObject item in Object.FindObjectsOfType<GrabbableObject>())
             {
-                if (item == null || item.NetworkObject == null) continue;
+                if (item?.NetworkObject == null) continue;
+                if (item is FlashlightItem { usingPlayerHelmetLight: true, playerHeldBy: not null } flashlight)
+                {
+                    flashlight.playerHeldBy.helmetLight.enabled = false;
+                    flashlight.playerHeldBy.pocketedFlashlight = null;
+                    flashlight.usingPlayerHelmetLight = false;
+                }
                 if (item.NetworkObject.IsSpawned) item.NetworkObject.Despawn();
             }
         }
